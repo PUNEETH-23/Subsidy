@@ -1,0 +1,62 @@
+[
+  {
+    "farmer_profile": {
+      "land_size_acres": 1.5,
+      "district": "Mandya",
+      "state": "Karnataka",
+      "crop_type": "paddy",
+      "irrigation_type": "rainfed",
+      "income_category": "smallholder"
+    },
+    "expected_schemes": ["pm-kisan", "pmfby", "karnataka-krishi-bhagya", "soil-health-card", "kcc"],
+    "notes": "Small rainfed landholder in Karnataka — should surface central schemes plus the Karnataka-specific irrigation scheme, not the Maharashtra one."
+  },
+  {
+    "farmer_profile": {
+      "land_size_acres": 8,
+      "district": "Nashik",
+      "state": "Maharashtra",
+      "crop_type": "onion",
+      "irrigation_type": "drip",
+      "income_category": "medium_holder"
+    },
+    "expected_schemes": ["pm-kisan", "pmfby", "maharashtra-farm-mechanization", "kcc"],
+    "notes": "Larger Maharashtra landholder already on drip irrigation — equipment scheme should match, not the Karnataka farm-pond scheme."
+  },
+  {
+    "farmer_profile": {
+      "land_size_acres": 3,
+      "district": "Belagavi",
+      "state": "Karnataka",
+      "crop_type": "sheep_and_goat_rearing",
+      "irrigation_type": "none",
+      "income_category": "smallholder"
+    },
+    "expected_schemes": ["national-livestock-mission", "kcc", "soil-health-card"],
+    "notes": "Livestock-focused farmer — tests that the livestock scheme outranks irrigation-specific schemes despite the farmer also holding some land."
+  },
+  {
+    "farmer_profile": {
+      "land_size_acres": 0.8,
+      "district": "Mysuru",
+      "state": "Karnataka",
+      "crop_type": "vegetables",
+      "irrigation_type": "borewell",
+      "income_category": "marginal"
+    },
+    "expected_schemes": ["pm-kisan", "pmfby", "soil-health-card", "kcc"],
+    "notes": "Marginal farmer with no special irrigation need — tests that the Karnataka farm-pond scheme is correctly NOT recommended when there's already a borewell."
+  },
+  {
+    "farmer_profile": {
+      "land_size_acres": 12,
+      "district": "Pune",
+      "state": "Maharashtra",
+      "crop_type": "sugarcane",
+      "irrigation_type": "canal",
+      "income_category": "large_holder"
+    },
+    "expected_schemes": ["pmfby", "maharashtra-farm-mechanization", "kcc"],
+    "notes": "Large landholder — tests that PM-KISAN's exclusion-category clause (income-tax payee, large holdings not automatically disqualifying in this demo) is handled correctly by the retriever surfacing the right clause for the synthesis step to reason over, rather than silently omitting PM-KISAN."
+  }
+]
