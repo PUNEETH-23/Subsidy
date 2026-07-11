@@ -1,0 +1,58 @@
+{
+  "farmer_profile": {
+    "username": "9876543210",
+    "password": "Password@123",
+    "full_name": "Rajesh Kumar Aranya",
+    "phone": "9876543210",
+    "aadhaar_number": "998765432109",
+    "annual_income": 120000.0,
+    "farmer_category": "Small"
+  },
+  "bank_details": {
+    "bank_name": "State Bank of India",
+    "ifsc_code": "SBIN0001234",
+    "account_number": "31298765432",
+    "account_holder": "Rajesh Kumar Aranya"
+  },
+  "land_details": {
+    "land_id": "LND-FOREST-01",
+    "survey_number": "777/F",
+    "state": "uttarakhand",
+    "district": "nainital",
+    "taluka": "ramnagar",
+    "village": "sundarkhal",
+    "total_area_ha": 2.5,
+    "soil_type": "Loamy",
+    "ph_value": 6.8,
+    "nutrients": {
+      "nitrogen": "Good",
+      "phosphorus": "Good",
+      "potassium": "Medium"
+    },
+    "crop_type": "wheat",
+    "polygon": {
+      "type": "Polygon",
+      "coordinates": [
+        [
+          [78.949, 29.529],
+          [78.9505, 29.529],
+          [78.9505, 29.5305],
+          [78.949, 29.5305],
+          [78.949, 29.529]
+        ]
+      ]
+    }
+  },
+  "eligible_schemes": [
+    {
+      "scheme_id": "S-PM-KISAN",
+      "scheme_name": "PM-KISAN Samman Nidhi",
+      "benefit": "₹6,000 (flat rate)"
+    },
+    {
+      "scheme_id": "S-FERTILIZER-SUBSIDY",
+      "scheme_name": "Urea Fertilizer Subsidy",
+      "benefit": "₹2,500 per hectare (Total: ₹6,250 for 2.5 ha)"
+    }
+  ]
+}

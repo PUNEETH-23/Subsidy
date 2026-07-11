@@ -11,6 +11,7 @@ log = logging.getLogger(__name__)
 
 
 @router.post("/recommend", response_model=List[Dict[str, Any]])
+@router.get("/recommend", response_model=List[Dict[str, Any]])
 async def recommend_matches(current_user: dict = Depends(get_current_active_user)):
     farmer = farmers.find_one({"farmer_id": current_user["sub"]})
     if not farmer:

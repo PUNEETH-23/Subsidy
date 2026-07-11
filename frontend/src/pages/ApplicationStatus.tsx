@@ -167,9 +167,10 @@ export default function ApplicationStatus() {
     if (ragLoading || ragRecs) return;
     setRagLoading(true);
     try {
-      const { data } = await api.get('/subsidies/recommend');
+      const { data } = await api.post('/subsidies/recommend');
       setRagRecs(Array.isArray(data) ? data : data.recommendations ?? []);
-    } catch {
+    } catch (err) {
+      console.error("Error loading RAG recommendations:", err);
       setRagRecs([]);
     } finally {
       setRagLoading(false);

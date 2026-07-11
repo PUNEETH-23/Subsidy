@@ -17,14 +17,33 @@ async def recommend_subsidies(farmer: dict[str, Any]) -> list[dict[str, Any]]:
         # Fetch all available schemes from DB
         db_schemes = list(schemes.find({}, {"_id": 0}))
         
+        # Get land size
+        land_size = 0.0
+        if farmer.get('land_records') and len(farmer['land_records']) > 0:
+            land_size = float(farmer['land_records'][0].get('land_area_ha', 0.0) or 0.0)
+        elif farmer.get('land_cards') and len(farmer['land_cards']) > 0:
+            land_size = float(farmer['land_cards'][0].get('land_area_ha', 0.0) or 0.0)
+
+        # Extract crop list from crop history list (which can contain strings or dictionaries)
+        crop_list = []
+        if isinstance(farmer.get('crop_history'), list):
+            for c in farmer['crop_history']:
+                if isinstance(c, dict):
+                    val = c.get('crop') or c.get('crop_type')
+                    if val:
+                        crop_list.append(str(val))
+                elif c:
+                    crop_list.append(str(c))
+        crop_history_str = ', '.join(crop_list) if crop_list else 'N/A'
+
         # Build farmer profile context
         profile_str = (
             f"Farmer State: {farmer.get('state', 'N/A')}\n"
             f"Farmer District: {farmer.get('district', 'N/A')}\n"
             f"Annual Income: Rs. {farmer.get('annual_income', 0)}\n"
-            f"Land Size (hectares): {farmer.get('land_records', [{}])[0].get('land_area_ha', 0.0) if farmer.get('land_records') else 0.0}\n"
+            f"Land Size (hectares): {land_size}\n"
             f"Farmer Category: {farmer.get('farmer_category', 'marginal')}\n"
-            f"Crop History: {', '.join(farmer.get('crop_history', [])) if isinstance(farmer.get('crop_history'), list) else 'N/A'}"
+            f"Crop History: {crop_history_str}"
         )
         
         schemes_str = ""
@@ -89,8 +108,21 @@ def dynamic_rule_based_recommendations(farmer: dict[str, Any], db_schemes: list[
     farmer_land = 0.0
     if farmer.get('land_records') and isinstance(farmer['land_records'], list) and len(farmer['land_records']) > 0:
         farmer_land = float(farmer['land_records'][0].get('land_area_ha', 0.0) or 0.0)
+    elif farmer.get('land_cards') and isinstance(farmer['land_cards'], list) and len(farmer['land_cards']) > 0:
+        farmer_land = float(farmer['land_cards'][0].get('land_area_ha', 0.0) or 0.0)
+        
     farmer_income = float(farmer.get('annual_income', 0.0) or 0.0)
-    farmer_crops = [str(c).lower() for c in farmer.get('crop_history', [])] if isinstance(farmer.get('crop_history'), list) else []
+
+    farmer_crops = []
+    if isinstance(farmer.get('crop_history'), list):
+        for c in farmer['crop_history']:
+            if isinstance(c, dict):
+                val = c.get('crop') or c.get('crop_type')
+                if val:
+                    farmer_crops.append(str(val).lower())
+            elif c:
+                farmer_crops.append(str(c).lower())
+
     farmer_state = str(farmer.get('state', '')).lower()
 
     for s in db_schemes:

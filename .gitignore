@@ -23,3 +23,6 @@ data/tiles/
 data/previews/
 .idea/
 .vscode/
+.pytest_cache
+yolov8n.pt
+.env
